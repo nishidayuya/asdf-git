@@ -15,7 +15,7 @@
 
 # Dependencies
 
-- `bash`, `curl`, `tar`, and [POSIX utilities](https://pubs.opengroup.org/onlinepubs/9699919799/idx/utilities.html).
+- `bash`, `curl` (7.71.0 or later), `tar`, and [POSIX utilities](https://pubs.opengroup.org/onlinepubs/9699919799/idx/utilities.html).
 - Building Git dependencies:
     - gcc, make and so on.
     - Rust toolchain (`cargo` and `rustc`). Git 2.55 and later compile their

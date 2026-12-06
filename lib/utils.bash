@@ -12,7 +12,23 @@ fail() {
 	exit 1
 }
 
-curl_opts=(-fsSL)
+# Options to make curl robust against transient network failures, such as a
+# connection reset by peer while downloading the Git source from kernel.org.
+#
+# --retry-all-errors (curl 7.71.0 or later) is needed because --retry alone does
+# not retry connection errors like "curl: (35) Recv failure: Connection reset by
+# peer". --connect-timeout and --speed-limit / --speed-time abort a hung
+# connection or a stalled transfer, so that it can be retried. They are used
+# instead of --max-time, which could abort a slow but progressing download.
+curl_common_opts=(
+	--retry 5
+	--retry-all-errors
+	--connect-timeout 30
+	--speed-limit 1
+	--speed-time 60
+)
+
+curl_opts=(-fsSL "${curl_common_opts[@]}")
 
 # NOTE: You might want to remove this if git is not hosted on GitHub releases.
 if [ -n "${GITHUB_API_TOKEN:-}" ]; then
