@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0](https://github.com/nishidayuya/asdf-git/compare/v1.1.1...v1.2.0) (2026-12-06)
+
+
+### Features
+
+* retry and time out curl on transient network failures ([2a4f879](https://github.com/nishidayuya/asdf-git/commit/2a4f879debdff2d3d41a8787cb8d280226bac37c))
+* retry and time out curl on transient network failures ([98ad477](https://github.com/nishidayuya/asdf-git/commit/98ad4777c91170a74edd24e4ee00ffc30ee896cd))
+
 ## [1.1.1](https://github.com/nishidayuya/asdf-git/compare/v1.1.0...v1.1.1) (2026-10-11)
 
 
